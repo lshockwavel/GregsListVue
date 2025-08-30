@@ -40,9 +40,7 @@ const selectedJob = ref(null);
 
 function openUpdateModal(job) {
   selectedJob.value = job;
-  nextTick(() => {
-    Modal.getOrCreateInstance('#job-update-form').show();
-  });
+  Modal.getOrCreateInstance('#job-update-form').show();
 }
 
 
@@ -65,16 +63,18 @@ async function getJobs() {
             Job</button>
         <ModalWrapper modalId="job-form">
             <h2>List a Job</h2>
-            <JobCreateForm />
+            <JobUpdateForm/>
         </ModalWrapper>
         <section class="row">
             <!-- <article v-for="Job in Jobs" :key="Job.id" class="col-md-4">
                 <JobCard :Job="Job" />
             </article> -->
-            <JobCard v-for="job in jobs" :key="job.id" :job="job" @update="openUpdateModal" class="col-md-4" data-bs-toggle="modal" data-bs-target="#job-update-form"/>
-            <ModalWrapper modalId="job-update-form" v-if="selectedJob">
+            <JobCard v-for="job in jobs" :key="job.id" :job="job" @update="openUpdateModal" class="col-md-4"/>
+            <ModalWrapper modalId="job-update-form" >
+              <div v-if="selectedJob">
                 <h3>Update Job</h3>
                 <JobUpdateForm :job="selectedJob" />
+              </div>
             </ModalWrapper>
         </section>
     </div>

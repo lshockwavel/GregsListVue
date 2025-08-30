@@ -15,7 +15,7 @@ const formData = ref({
     company: ''
 })
 
-const props = defineProps({ job: {type: Job, required: true}})
+const props = defineProps({ job: {type: Job}})
 
 
 onMounted(() => {
@@ -29,16 +29,23 @@ onUnmounted(() => {
 })
 
 watch(() => props.job, (newJob) => {
-    Object.assign(formData.value, newJob) || {
-        description: '',
-        jobTitle: '',
-        rate: null,
-        hours: null,
-        company: ''
-    }
+    if(!newJob) return
+    Object.assign(formData.value, props.job)
 
     console.log("Job on updateForm:", newJob);
 }, {immediate: true });
+
+function submitForm(){
+    if(props.job){
+        updateJob()
+    } else {
+        createJog()
+    }
+}
+
+async function createJog() {
+    console.log('CREATING')
+}
 
 async function updateJob() {
     try {
@@ -51,7 +58,7 @@ async function updateJob() {
 }
 
 async function getJobById() {
-    if(!props.job || !props.job.id) return;
+    if(!props.job || !props.job?.id) return;
     try {
         await jobsService.getJobById(props.job.id)
     } catch(error) {
@@ -65,6 +72,7 @@ async function getJobById() {
 
 <template>
     <form @submit.prevent="updateJob()" class="row">
+        <section>{{AppState.secretMessage}}</section>
         <div class="col-6">
             <label for="Job-company">Company</label>
             <input type="text" v-model="formData.company" class="form-control" min="0" required id="Job-company" name="company">

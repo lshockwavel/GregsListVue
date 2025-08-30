@@ -12,6 +12,8 @@ const user = computed(() => AppState.account)
 
 const props = defineProps({job: {type: Job, required: true}})
 
+const emit = defineEmits(['update'])
+
 async function deleteJob() {
     try {
         const confirm = await Pop.confirm('Has this role been "Filled"?')
@@ -41,7 +43,8 @@ async function deleteJob() {
             <h3>Update Job</h3>
             <JobUpdateForm :Job="Job"/>
         </ModalWrapper> -->
-        <button type="button" @click.stop="$emit('update', job)" class="btn btn-primary" v-if="job.creatorId == user?.id">Update Job</button>
+        <button type="button" @click="emit('update', job, 'seomthing')" class="btn btn-primary" v-if="job.creatorId == user?.id">Update Job</button>
+        <button @click="AppState.secretMessage = job.description">click me</button>
     </div>
 </template>
 

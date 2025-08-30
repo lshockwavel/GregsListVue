@@ -5,6 +5,8 @@ import { Job } from './models/Job.js'
 // NOTE AppState is a reactive object to contain app level data
 export const AppState = reactive({
 
+  secretMessage: "",
+
   /**@type {House[]} */
   houses: [],
 
